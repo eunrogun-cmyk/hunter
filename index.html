@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Dead Hunt</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="selectScreen" class="screen select-screen">
+        <div class="select-copy">
+          <p class="eyebrow">NEON DEAD HUNT</p>
+          <h1>헌터를 선택하세요</h1>
+          <p class="intro">도시 외곽의 감염 구역에서 살아남고, 몰려오는 좀비를 처치하세요.</p>
+        </div>
+        <div class="roster" id="roster" aria-label="캐릭터 선택"></div>
+        <div class="loadout">
+          <div>
+            <span class="label">조작</span>
+            <strong>WASD / 방향키 이동 · 마우스 조준 · 클릭 사격</strong>
+          </div>
+          <button id="startButton" type="button">게임 시작</button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen is-hidden">
+        <div class="hud">
+          <div><span>헌터</span><strong id="hunterName">-</strong></div>
+          <div><span>점수</span><strong id="score">0</strong></div>
+          <div><span>웨이브</span><strong id="wave">1</strong></div>
+          <div class="health-wrap">
+            <span>체력</span>
+            <div class="health-bar"><i id="healthBar"></i></div>
+          </div>
+          <button id="restartButton" type="button">다시 선택</button>
+        </div>
+        <canvas id="gameCanvas" width="1280" height="720" aria-label="좀비 사냥 게임 화면"></canvas>
+        <div id="message" class="message is-hidden">
+          <strong id="messageTitle">GAME OVER</strong>
+          <span id="messageBody">다시 도전하세요.</span>
+          <button id="retryButton" type="button">재시작</button>
+        </div>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
